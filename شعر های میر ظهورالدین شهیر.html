@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعه اشعار میر ظهورالدین شهیر</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --text-color: #333;
+            --light-text: #666;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        select, input, textarea, button {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        button.secondary {
+            background: #f1f1f1;
+            color: var(--text-color);
+        }
+        
+        button.danger {
+            background: #ff4757;
+        }
+        
+        .poem-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .poem-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .poem-content {
+            white-space: pre-line;
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 10px;
+        }
+        
+        .poem-date {
+            color: var(--light-text);
+            font-size: 0.85rem;
+            text-align: left;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-controls button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .login-form, .admin-page {
+            display: none;
+        }
+        
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .buttons-group button {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+        }
+        
+        .search-container input {
+            padding-left: 40px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--light-text);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .poem-box {
+                padding: 15px;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .admin-controls button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مجموعه اشعار میر ظهورالدین شهیر</h1>
+        </header>
+        
+        <!-- صفحه اصلی برای کاربران عادی -->
+        <div id="mainPage">
+            <div class="section">
+                <h2 class="section-title">انتخاب کتاب</h2>
+                <select id="bookSelect"></select>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">جستجو در اشعار</h2>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="جستجو در عنوان یا متن شعر..." oninput="searchPoems()">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">اشعار</h2>
+                <div id="poemList"></div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">شعر تصادفی</h2>
+                <div id="poemDisplay"></div>
+                <button onclick="showRandomPoem()">
+                    <i class="fas fa-random"></i> نمایش شعر تصادفی
+                </button>
+            </div>
+            
+            <div class="section buttons-group">
+                <button onclick="window.print()">
+                    <i class="fas fa-print"></i> چاپ اشعار
+                </button>
+                <button onclick="toggleLogin()" class="secondary">
+                    <i class="fas fa-lock"></i> ورود ادمین
+                </button>
+            </div>
+            
+            <div class="section login-form">
+                <h2 class="section-title">ورود به پنل مدیریت</h2>
+                <input type="password" id="adminPassword" placeholder="رمز عبور ادمین">
+                <button onclick="loginAdmin()">
+                    <i class="fas fa-sign-in-alt"></i> ورود
+                </button>
+            </div>
+        </div>
+        
+        <!-- صفحه مدیریت برای ادمین -->
+        <div class="admin-page" id="adminPage">
+            <div class="section">
+                <h2 class="section-title">پنل مدیریت اشعار</h2>
+                <button onclick="logoutAdmin()" class="secondary">
+                    <i class="fas fa-sign-out-alt"></i> خروج از پنل مدیریت
+                </button>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">افزودن شعر جدید</h2>
+                <input type="text" id="newBook" placeholder="نام کتاب">
+                <input type="text" id="newTitle" placeholder="عنوان شعر">
+                <textarea id="newContent" placeholder="متن شعر" rows="6"></textarea>
+                <input type="date" id="newDate">
+                <button onclick="addPoem()">
+                    <i class="fas fa-plus"></i> افزودن شعر
+                </button>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">مدیریت اشعار</h2>
+                <div id="adminPoemList"></div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">پشتیبان‌گیری</h2>
+                <div class="buttons-group">
+                    <button onclick="downloadJSON()">
+                        <i class="fas fa-download"></i> دانلود اشعار (JSON)
+                    </button>
+                    <label for="jsonInput" class="secondary" style="display: block; text-align: center; cursor: pointer;">
+                        <i class="fas fa-upload"></i> بارگذاری اشعار
+                        <input type="file" id="jsonInput" onchange="uploadJSON(event)" style="display: none;">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های اولیه اشعار
+        let poems = [
+            {
+                "book": "جنازه فریاد",
+                "title": "1. صدای موج",
+                "content": "بخوان ای موج بی‌پایان دریا\nنفس‌های بلند جان دریا\n\nغزل‌های صدایت زنده سازد\nنشاط عشق در چشمان دریا",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "2. مستحق تحسینی",
+                "content": "درکتابِ نغز ِ شعر، مستحقِ تحسینی\nتاغزل سُرودستم، مصرعِ نخستینی\n\nچیدنی ورنگینی، ناچشیده شیرینی\nدرهوای سبزِ دل، خوشه‌های پروینی\n\nسِرِ بادِ باغت را، برکسی نخواهم گفت\nتانسیمِ گُل گوید، رازدارِ دیرینی\n\nنبضِ آرزوهایم، می‌زند، تپش دارد\nآزمندِ دیدارت، باحضورِ دل‌بینی\n\nمی‌توانی ای دهقان، بارِ چارفصلِ سال\nاز درختِ حُسن او، تازه تازه برچینی\n\nتابهار می‌آید، تازگی امانت ده\nدسته دسته گل‌ها را، با جهان رنگینی\n\nیک غزل سرودم من، باطراوتِ گل‌ها\nتا غبارِ غم چینم از فضای غمگینی",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "3. آخرین تحفه",
+                "content": "ای کاش!\nای کاش می‌توانستم ستاره‌های آبی دل را در خطوط موازی منظم سازم\nو آفتابی را در این شب دیجور، روشن کنم...\n\nای کاش! می‌توانستم\nگلی سرخی از باغ آرزوها بچینم...\nتا، در جشن شادیت سهمی کوچکی داشته باشم.\nالآن،\nای کاش!\nاگر از لای خارهایی که بر پاهایم مرهم حنا می‌گذارند،\nاز لای پاهای سرد باورها،\nاز هجوم سکوت اندیشه‌های پوچ،\nو از زیر باران‌هایی که خارها را آب می‌دهند\nگلی یاسی چیده\nبا خیال آغوش، فرش قدم‌هایت نمایم\nبه عنوان آخرین تحفه\nپذیرا شوی!!!",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "4. چرا",
+                "content": "چرا گفتم نمی‌آیی؟\nنمی‌آیی؟\nچرا گفتم نمی‌مانم؟\nنمی‌مانم؟\n\nچرا با شک و تردید و نگاه تلخ و بی‌لبخند\nبه روی دست‌های من\nدری را باز نگذاشتی؟",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "5. چه تلخ است",
+                "content": "چه تلخ است\nدل بستن به دروغی شیرین\nچه سخت است\nیاد گرفتن فراموشی در اوج دلتنگی",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "6. صداقت",
+                "content": "صداقت را نمی‌فهمند آنان\nکه از چشمانشان پرده افترا آویخته است\nو از لبخندشان فریب می‌بارد\nو از کلماتشان خنجر دروغ",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "7. امید",
+                "content": "امید را باید بغل گرفت\nدر آغوش کشید\nبه حرف‌هایش گوش داد\nو در تاریکی‌ها\nاو را شمع کرد",
+                "date": ""
+            },
+            {
+                "book": "جنازه فریاد",
+                "title": "8. بیداری",
+                "content": "بیدار که می‌شوی\nدنیا همان است\nولی تو فرق کرده‌ای\nو این کافی‌ست برای تغییر مسیرت",
+                "date": ""
+            },
+            {
+                "book": "یادبود",
+                "title": "یاد بود",
+                "content": "عمری به یاد بود پدر تا گریستم\nخوناب از دو دیده دو دریا گریستم\nدرخارزار فاجعه تنها گریستم\nخون از دل دو دیده به هرجا گریستم\n\nبرفرش ماتم پدرم در شب فراق\nچون حجمِ حوضِ کره ی دنیا گریستم\nصد آرزوی سبزپدر را زچشم دل\nدر دشت بیکران تمنا گریستم\n\nچون جان من فروتن من، روح درتنم\nپنهان بدل بگفتم و پیدا گریستم\nآن یک شبی که پدر رخت بسته بود\nچشم وفا زدار فنا سخت بسته بود",
+                "date": ""
+            }
+        ];
+
+        // ذخیره داده‌ها در localStorage
+        function saveData() {
+            localStorage.setItem('poemsData', JSON.stringify(poems));
+            renderBooks();
+            renderAdminPoems();
+        }
+
+        // بارگذاری داده‌ها از localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('poemsData');
+            if (savedData) {
+                poems = JSON.parse(savedData);
+            }
+        }
+
+        // نمایش لیست کتاب‌ها
+        function renderBooks() {
+            const bookSelect = document.getElementById('bookSelect');
+            const books = [...new Set(poems.map(p => p.book))];
+            bookSelect.innerHTML = books.map(b => `<option value="${b}">${b}</option>`).join('');
+            displayPoems(bookSelect.value);
+        }
+
+        // نمایش اشعار بر اساس کتاب انتخاب شده
+        function displayPoems(book) {
+            const filtered = poems.filter(p => p.book === book);
+            const poemList = document.getElementById('poemList');
+            
+            if (filtered.length === 0) {
+                poemList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <p>هیچ شعری در این کتاب یافت نشد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            poemList.innerHTML = filtered.map(p => `
+                <div class='poem-box'>
+                    <h3 class='poem-title'>${p.title}</h3>
+                    <div class='poem-content'>${p.content}</div>
+                    <div class='poem-date'>${p.date}</div>
+                </div>
+            `).join('');
+        }
+
+        // جستجو در اشعار
+        function searchPoems() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const filtered = poems.filter(p =>
+                p.title.toLowerCase().includes(q) ||
+                p.content.toLowerCase().includes(q) ||
+                p.book.toLowerCase().includes(q)
+            );
+            
+            const poemList = document.getElementById('poemList');
+            
+            if (filtered.length === 0) {
+                poemList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>هیچ شعری با این مشخصات یافت نشد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            poemList.innerHTML = filtered.map(p => `
+                <div class='poem-box'>
+                    <h3 class='poem-title'>${p.title} <small>(${p.book})</small></h3>
+                    <div class='poem-content'>${p.content}</div>
+                    <div class='poem-date'>${p.date}</div>
+                </div>
+            `).join('');
+        }
+
+        // نمایش شعر تصادفی
+        function showRandomPoem() {
+            const poem = poems[Math.floor(Math.random() * poems.length)];
+            const display = document.getElementById('poemDisplay');
+            display.innerHTML = poem ? `
+                <div class='poem-box'>
+                    <h3 class='poem-title'>${poem.title} <small>(${poem.book})</small></h3>
+                    <div class='poem-content'>${poem.content}</div>
+                    <div class='poem-date'>${poem.date}</div>
+                </div>
+            ` : '';
+        }
+
+        // نمایش اشعار در پنل مدیریت
+        function renderAdminPoems() {
+            const adminPoemList = document.getElementById('adminPoemList');
+            
+            if (poems.length === 0) {
+                adminPoemList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <p>هیچ شعری وجود ندارد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            adminPoemList.innerHTML = poems.map((p, index) => `
+                <div class='poem-box'>
+                    <h3 class='poem-title'>
+                        ${p.title} 
+                        <small>(${p.book})</small>
+                        <div class="admin-controls">
+                            <button onclick="editPoem(${index})" class="secondary">
+                                <i class="fas fa-edit"></i> ویرایش
+                            </button>
+                            <button onclick="deletePoem(${index})" class="danger">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </h3>
+                    <div class='poem-content'>${p.content}</div>
+                    <div class='poem-date'>${p.date}</div>
+                </div>
+            `).join('');
+        }
+
+        // افزودن شعر جدید
+        function addPoem() {
+            const book = document.getElementById('newBook').value.trim();
+            const title = document.getElementById('newTitle').value.trim();
+            const content = document.getElementById('newContent').value.trim();
+            const date = document.getElementById('newDate').value;
+            
+            if (book && title && content) {
+                poems.push({ book, title, content, date });
+                saveData();
+                
+                // پاک کردن فرم
+                document.getElementById('newBook').value = '';
+                document.getElementById('newTitle').value = '';
+                document.getElementById('newContent').value = '';
+                document.getElementById('newDate').value = '';
+                
+                alert('شعر با موفقیت اضافه شد');
+            } else {
+                alert('لطفاً تمام فیلدهای ضروری را پر کنید');
+            }
+        }
+
+        // ویرایش شعر
+        function editPoem(index) {
+            const poem = poems[index];
+            if (!poem) return;
+            
+            const newBook = prompt('نام کتاب:', poem.book);
+            if (newBook === null) return;
+            
+            const newTitle = prompt('عنوان شعر:', poem.title);
+            if (newTitle === null) return;
+            
+            const newContent = prompt('متن شعر:', poem.content);
+            if (newContent === null) return;
+            
+            const newDate = prompt('تاریخ (اختیاری):', poem.date);
+            
+            poems[index] = {
+                book: newBook.trim(),
+                title: newTitle.trim(),
+                content: newContent.trim(),
+                date: newDate ? newDate.trim() : poem.date
+            };
+            
+            saveData();
+            alert('شعر با موفقیت ویرایش شد');
+        }
+
+        // حذف شعر
+        function deletePoem(index) {
+            if (confirm('آیا از حذف این شعر مطمئن هستید؟')) {
+                poems.splice(index, 1);
+                saveData();
+                alert('شعر با موفقیت حذف شد');
+            }
+        }
+
+        // دانلود اشعار به صورت JSON
+        function downloadJSON() {
+            const blob = new Blob([JSON.stringify(poems, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'اشعار-میر-ظهورالدین-شهیر.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // آپلود اشعار از JSON
+        function uploadJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const newPoems = JSON.parse(e.target.result);
+                    if (Array.isArray(newPoems)) {
+                        if (confirm(`آیا می‌خواهید ${newPoems.length} شعر را جایگزین اشعار فعلی کنید؟`)) {
+                            poems = newPoems;
+                            saveData();
+                            alert('اشعار با موفقیت بارگذاری شدند');
+                        }
+                    } else {
+                        alert('فایل معتبر نیست. لطفاً یک فایل JSON معتبر انتخاب کنید.');
+                    }
+                } catch (err) {
+                    alert('خطا در پردازش فایل: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ورود به پنل مدیریت
+        function toggleLogin() {
+            document.querySelector('.login-form').style.display = 'block';
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('adminPassword').value;
+            if (pass === 'admin123') { // رمز پیش‌فرض
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('adminPage').style.display = 'block';
+                document.querySelector('.login-form').style.display = 'none';
+                document.getElementById('adminPassword').value = '';
+            } else {
+                alert('رمز عبور اشتباه است');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        // تغییر رویداد انتخاب کتاب
+        document.getElementById('bookSelect').addEventListener('change', e => {
+            displayPoems(e.target.value);
+        });
+
+        // بارگذاری اولیه
+        window.onload = function() {
+            loadData();
+            renderBooks();
+            renderAdminPoems();
+        };
+    </script>
+</body>
+</html>
